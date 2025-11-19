@@ -1,0 +1,112 @@
+<div class="song-list-container">
+
+  <!-- Release date range filter -->
+  <div class="filter-row">
+    <div class="filter-left">
+      <mat-form-field appearance="fill" class="filter-field">
+        <mat-label>Filter by release date range</mat-label>
+        <mat-date-range-input [rangePicker]="picker">
+          <input matStartDate placeholder="Start date" [(ngModel)]="startDate" [ngModelOptions]="{ standalone: true }"
+            (dateChange)="onDateRangeChange()" />
+          <input matEndDate placeholder="End date" [(ngModel)]="endDate" [ngModelOptions]="{ standalone: true }"
+            (dateChange)="onDateRangeChange()" />
+        </mat-date-range-input>
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-date-range-picker #picker></mat-date-range-picker>
+      </mat-form-field>
+
+      <button mat-button type="button" (click)="clearDateFilter()">
+        Clear
+      </button>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="startCreate()" [disabled]="isBusy">
+      <mat-icon>add</mat-icon>
+      Add Song
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table mat-table [dataSource]="filteredSongs" class="mat-elevation-z2 song-table">
+
+      <!-- Title Column -->
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef (click)="changeSort('title')" class="sortable-header"
+          [class.active]="isSorted('title')">
+          <span>Title</span>
+          <span class="sort-icon" [class.visible]="isSorted('title')">
+            <mat-icon>
+              {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+            </mat-icon>
+          </span>
+        </th>
+        <td mat-cell *matCellDef="let song">{{ song.title }}</td>
+      </ng-container>
+
+      <!-- Artist Column -->
+      <ng-container matColumnDef="artist">
+        <th mat-header-cell *matHeaderCellDef (click)="changeSort('artist')" class="sortable-header"
+          [class.active]="isSorted('artist')">
+          <span>Artist</span>
+          <span class="sort-icon" [class.visible]="isSorted('artist')">
+            <mat-icon>
+              {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+            </mat-icon>
+          </span>
+        </th>
+        <td mat-cell *matCellDef="let song">{{ song.artist }}</td>
+      </ng-container>
+
+      <!-- Release Date Column -->
+      <ng-container matColumnDef="releaseDate">
+        <th mat-header-cell *matHeaderCellDef (click)="changeSort('releaseDate')" class="sortable-header"
+          [class.active]="isSorted('releaseDate')">
+          <span>Release Date</span>
+          <span class="sort-icon" [class.visible]="isSorted('releaseDate')">
+            <mat-icon>
+              {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+            </mat-icon>
+          </span>
+        </th>
+        <td mat-cell *matCellDef="let song">
+          {{ song.releaseDate | date: 'mediumDate' }}
+        </td>
+      </ng-container>
+
+      <!-- Price Column -->
+      <ng-container matColumnDef="price">
+        <th mat-header-cell *matHeaderCellDef (click)="changeSort('price')" class="sortable-header"
+          [class.active]="isSorted('price')">
+          <span>Price</span>
+          <span class="sort-icon" [class.visible]="isSorted('price')">
+            <mat-icon>
+              {{ sortDirection === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+            </mat-icon>
+          </span>
+        </th>
+        <td mat-cell *matCellDef="let song">
+          ${{ song.price | number: '1.2-2' }}
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let song" class="actions-cell">
+          <button mat-raised-button color="primary" (click)="startEdit(song)" [disabled]="isBusy">
+            <mat-icon>edit</mat-icon>
+            Edit
+          </button>
+          <button mat-raised-button color="warn" (click)="deleteSong(song)" [disabled]="isBusy">
+            <mat-icon>delete</mat-icon>
+            Delete
+          </button>
+        </td>
+      </ng-container>
+
+      <!-- Header and row declarations -->
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+</div>

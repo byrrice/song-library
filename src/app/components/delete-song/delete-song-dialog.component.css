@@ -1,0 +1,7 @@
+mat-dialog-content p {
+  margin: 0;
+}
+
+mat-dialog-actions {
+  margin-top: 0.5rem;
+}
